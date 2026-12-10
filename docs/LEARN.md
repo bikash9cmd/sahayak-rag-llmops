@@ -102,7 +102,7 @@ make ask Q="Which tags must every AWS resource have?"
 python evals/run_evals.py --url "$(make -s url)"
 ```
 
-`infra/main.tf` uses Launchpad's module with `?ref=v1.0.0`. The function role can invoke only
+`infra/main.tf` uses Launchpad's module with `?ref=v1.1.0`. The function role can invoke only
 the two models and apply only its own guardrail. Look at the `bedrock` policy document.
 
 **Check yourself:** Why pin the module to a tag instead of `main`?

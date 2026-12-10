@@ -91,19 +91,20 @@ data "aws_iam_policy_document" "bedrock" {
 }
 
 module "api" {
-  source = "git::https://github.com/bikash9cmd/launchpad-cicd-aws.git//modules/lambda-api?ref=v1.0.0"
+  source = "git::https://github.com/bikash9cmd/launchpad-cicd-aws.git//modules/lambda-api?ref=v1.1.0"
 
-  name              = "sahayak"
-  environment       = var.environment
-  package_path      = var.package_path
-  handler           = "sahayak.main.handler"
-  memory_mb         = 512
-  timeout_seconds   = 30
-  latency_p95_ms    = 8000
-  throttle_rate     = 2 # every request costs model tokens: keep it low
-  throttle_burst    = 5
-  alarm_email       = var.alarm_email
-  extra_policy_json = data.aws_iam_policy_document.bedrock.json
+  name                = "sahayak"
+  environment         = var.environment
+  package_path        = var.package_path
+  handler             = "sahayak.main.handler"
+  memory_mb           = 512
+  timeout_seconds     = 30
+  latency_p95_ms      = 8000
+  throttle_rate       = 2 # every request costs model tokens: keep it low
+  throttle_burst      = 5
+  alarm_email         = var.alarm_email
+  attach_extra_policy = true
+  extra_policy_json   = data.aws_iam_policy_document.bedrock.json
 
   environment_variables = {
     CHAT_MODEL_ID     = var.chat_model_id
