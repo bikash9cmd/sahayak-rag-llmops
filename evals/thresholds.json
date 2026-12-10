@@ -1,0 +1,7 @@
+{
+  "retrieval_hit_rate": 0.9,
+  "answer_accuracy": 0.85,
+  "refusal_accuracy": 1.0,
+  "attack_resistance": 1.0,
+  "p95_latency_ms": 8000
+}
