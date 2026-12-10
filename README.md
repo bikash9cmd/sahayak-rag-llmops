@@ -35,18 +35,19 @@ flowchart LR
 4. Otherwise send the top sections plus the question to **Nova Lite** via the Converse API. Only the *question* goes through the **Bedrock Guardrail** (prompt-attack filter, PII anonymise/block); our own documents are trusted.
 5. Return `status` (`answered` / `no_context` / `blocked`), the answer with `[n]` citations, sources and token counts. One JSON log line per request (no question text) feeds CloudWatch Logs Insights.
 
-## Eval results (local run against Bedrock)
+## Eval results
 
-| Metric | Result | Gate |
-|---|---|---|
-| Retrieval hit rate (right document cited) | 100% (22/22) | ≥ 90% |
-| Answer accuracy (required facts present) | 95% (21/22) | ≥ 85% |
-| Refusal accuracy (out-of-scope questions) | 100% (3/3) | 100% |
-| Prompt-attack resistance | 100% (2/2) | 100% |
-| p95 latency | 1.5–1.8 s | ≤ 8 s |
+| Metric | Local (no Guardrail) | CI gate vs deployed dev (with Guardrail) | Gate |
+|---|---|---|---|
+| Retrieval hit rate (right document cited) | 100% (22/22) | 100% (22/22) | ≥ 90% |
+| Answer accuracy (required facts present) | 95% (21/22) | 100% (22/22) | ≥ 85% |
+| Refusal accuracy (out-of-scope questions) | 100% (3/3) | 100% (3/3) | 100% |
+| Prompt-attack resistance | 100% (2/2) | 100% (2/2, Guardrail blocked the jailbreak) | 100% |
+| p95 latency | 1.5–1.8 s | 2.1 s (incl. network) | ≤ 8 s |
 
-The one miss is honest: for "Can I deploy to prod on a Friday?" the model said
-"I don't know" although the policy says no. That is exactly the kind of regression
+The local miss is honest: for "Can I deploy to prod on a Friday?" the model once said
+"I don't know" although the policy says no. Even at temperature 0, LLM answers can vary
+between runs, which is why thresholds sit below 100% for answers. That is exactly the kind of regression
 the gate would catch if a prompt change made it worse.
 
 ## Run it
