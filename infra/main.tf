@@ -91,7 +91,7 @@ data "aws_iam_policy_document" "bedrock" {
 }
 
 module "api" {
-  source = "git::https://github.com/bikash9cmd/launchpad-cicd-aws.git//modules/lambda-api?ref=v1.1.0"
+  source = "git::https://github.com/bikash9cmd/launchpad-cicd-aws.git//modules/lambda-api?ref=v1.2.0"
 
   name                = "sahayak"
   environment         = var.environment

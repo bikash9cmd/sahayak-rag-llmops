@@ -69,7 +69,7 @@ make destroy ENV=dev
 | `app/sahayak/` | `chunking`, `retriever`, `bedrock` (Titan + Converse + Guardrail), `rag` pipeline, `main` (FastAPI) |
 | `scripts/build_index.py` | Embeds the documents in CI |
 | `evals/` | Golden questions, thresholds, eval runner (the gate) |
-| `infra/` | Guardrail, least-privilege Bedrock IAM, Launchpad module `?ref=v1.1.0` |
+| `infra/` | Guardrail, least-privilege Bedrock IAM, Launchpad module `?ref=v1.2.0` |
 | `docs/LEARN.md`, `docs/INTERVIEW.md` | Build guide and interview notes |
 
 ## Cost
